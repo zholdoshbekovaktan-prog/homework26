@@ -35,7 +35,43 @@ public class MovieService {
 
 
 
+    public void sortByYear(List<Movie> movies, boolean ascending) {
+        List<Movie> copy = new ArrayList<>(movies);
 
+        Comparator<Movie> comparator = Comparator.comparingInt(Movie::getYear);
+        if (!ascending) {
+            comparator = comparator.reversed();
+        }
+        copy.sort(comparator);
+        printMovies(copy);
+    }
+
+    public void sortByName(List<Movie> movies, boolean ascending) {
+        List<Movie> copy = new ArrayList<>(movies);
+        Comparator<Movie> comparator = Comparator.comparing(m -> m.getName().toLowerCase());
+        if (!ascending) {
+            comparator = comparator.reversed();
+        }
+        copy.sort(comparator);
+        printMovies(copy);
+    }
+
+
+    public void sortByDirector(List<Movie> movies, boolean ascending) {
+        List<Movie> copy = new ArrayList<>(movies);
+        Comparator<Movie> comparator = Comparator.comparing(m -> {
+            if (m.getDirector() == null || m.getDirector().getFullName() == null) {
+                return "";
+            }
+            return m.getDirector().getFullName().toLowerCase();
+        });
+
+        if (!ascending) {
+            comparator = comparator.reversed();
+        }
+        copy.sort(comparator);
+        printMovies(copy);
+    }
 
 
 }
