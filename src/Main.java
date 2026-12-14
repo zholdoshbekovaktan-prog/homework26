@@ -1,15 +1,37 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
+import java.util.List;
+
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        List<Movie> movies = MovieLoader.loadMovies("movies.json");
+        MovieService service = new MovieService();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        System.out.println("Все фильмы:");
+        service.printMovies(movies);
+
+        System.out.println("Поиск по названию 'omens':");
+        service.searchByName(movies, "omens");
+
+        System.out.println("Сортировка по году (по возрастанию):");
+        service.sortByYear(movies, true);
+
+        System.out.println("Сортировка по году (по убыванию):");
+        service.sortByYear(movies, false);
+
+        System.out.println("Сортировка по названию (по возрастанию):");
+        service.sortByName(movies, true);
+
+        System.out.println("Сортировка по режиссеру (по убыванию):");
+        service.sortByDirector(movies, false);
+
+
+        System.out.println("Основной список после всех операций (порядок сохранен):");
+        service.printMovies(movies);
+
+
+
+
+
     }
 }
